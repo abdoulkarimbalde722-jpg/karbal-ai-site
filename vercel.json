@@ -8,7 +8,7 @@
     },
     {
       "source": "/img/:path*",
-      "destination": "https://karbal-ai-8l.app.pally.site/_pally/images/:path*"
+      "destination": "https://karbal-ai-8l.app.pally.site/_pally/images/:path*
     },
     {
       "source": "/boutique",
@@ -41,6 +41,10 @@
     {
       "source": "/confiance",
       "destination": "/confiance.html"
+    },
+    {
+      "source": "/configurer",
+      "destination": "/configurer.html"
     }
   ],
   "headers": [
@@ -76,6 +80,24 @@
     },
     {
       "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/configurer.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/configurer",
       "headers": [
         {
           "key": "X-Robots-Tag",

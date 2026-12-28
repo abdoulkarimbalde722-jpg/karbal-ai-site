@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /admin
+Disallow: /configurer
+Disallow: /configurer.html
 Disallow: /api/
 
 Sitemap: https://karbal-ai.vercel.app/sitemap.xml
