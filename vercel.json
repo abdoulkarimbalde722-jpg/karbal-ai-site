@@ -8,7 +8,7 @@
     },
     {
       "source": "/img/:path*",
-      "destination": "https://karbal-ai-8l.app.pally.site/_pally/images/:path*
+      "destination": "https://karbal-ai-8l.app.pally.site/_pally/images/:path*"
     },
     {
       "source": "/boutique",
