@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration — KARBAL AI</title>
+<meta name="description" content="Espace privé KARBAL AI.">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="admin">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<div class="announce" role="note" aria-label="Informations de paiement">
+  <span>Orange Money · Wave · YMO — <b>626 95 70 54</b></span>
+  <span>Code d'accès envoyé sur <b>WhatsApp</b></span>
+  <span>Accès à vie</span>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="KARBAL AI, accueil">
+      <img src="https://karbal-ai-8l.app.pally.site/_pally/images/c5ac84d52c3181601984cee4b6566913.jpg" alt="" width="36" height="36">
+      <span class="brand-name">KARBAL <b>AI</b></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="boutique.html">Boutique</a>
+      <a href="mon-ebook.html">Mon eBook</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap admin-wrap">
+    <p class="eyebrow">Espace privé</p>
+    <h1 class="h2" style="margin-bottom:22px">Administration</h1>
+
+    <form class="admin-panel" id="adminLogin">
+      <h2>Connexion</h2>
+      <div class="field">
+        <label for="adminPw">Mot de passe administrateur</label>
+        <input id="adminPw" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn" type="submit">Se connecter</button>
+      <p class="code-msg err" id="adminMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <div id="adminApp" hidden>
+      <div class="admin-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+          <h2 style="margin:0">Tableau de bord</h2>
+          <button class="btn btn--ghost btn--sm" type="button" id="adminLogout">Se déconnecter</button>
+        </div>
+        <div id="adminStatus" style="margin-top:16px"></div>
+      </div>
+
+      <div class="admin-panel">
+        <h2>Commandes</h2>
+        <div id="ordersTable"></div>
+      </div>
+
+      <div class="admin-panel">
+        <h2>Générer un code d'accès</h2>
+        <form id="genForm">
+          <div class="field">
+            <label for="genSelect">Produit</label>
+            <select id="genSelect"></select>
+          </div>
+          <button class="btn" type="submit">Générer un code</button>
+        </form>
+        <div id="genResult" style="margin-top:18px"></div>
+      </div>
+
+      <div class="admin-panel">
+        <h2>Codes générés depuis le site</h2>
+        <div id="codesTable"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <span>© <span data-year>2026</span> KARBAL AI — Abdoul Karim Baldé, Conakry</span>
+      <span>Orange Money 626 95 70 54</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
