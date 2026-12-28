@@ -121,7 +121,10 @@ async function handleMessage(req, res, body) {
   let rec = null;
   if (vid) {
     try {
-      rec = await visitors.touch(vid, { page: body.page, question: message });
+      rec = await Promise.race([
+        visitors.touch(vid, { page: body.page, question: message }),
+        new Promise((resolve) => setTimeout(() => resolve(null), 600))
+      ]);
     } catch (e) {
       console.error("visitor touch", e && e.message);
     }
@@ -136,7 +139,7 @@ async function handleMessage(req, res, body) {
     generationConfig: { temperature: 0.55, topP: 0.9, maxOutputTokens: 320 }
   };
 
-  const result = await assistant.callGemini(keyInfo.key, payload);
+  const result = await assistant.callGemini(keyInfo.key, payload, { budgetMs: 4000 });
 
   if (!result.ok) {
     console.error("chat gemini", result.reason, result.status || "", result.model || "", result.error || "");
