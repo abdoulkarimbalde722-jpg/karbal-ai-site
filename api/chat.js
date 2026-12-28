@@ -152,6 +152,12 @@ async function handleMessage(req, res, body) {
         reply: "L'assistant est momentanément indisponible. Écris-nous sur WhatsApp au 626 95 70 54, on te répond tout de suite."
       });
     }
+    if (result.reason === "busy") {
+      return send(res, 200, {
+        ok: false, active: true, reason: "busy",
+        reply: "Il y a beaucoup de monde sur l'assistant à cette seconde. Réessaie dans quelques secondes, ou écris-nous sur WhatsApp au 626 95 70 54."
+      });
+    }
     return send(res, 200, {
       ok: false, active: true, reason: result.reason || "error",
       reply: "Je n'arrive pas à répondre pour l'instant. Réessaie dans un instant, ou écris-nous sur WhatsApp au 626 95 70 54."

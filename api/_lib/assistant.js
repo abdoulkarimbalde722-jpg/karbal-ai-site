@@ -2,7 +2,7 @@
    - Clé lue dans la variable d'environnement GEMINI_API_KEY (ou GOOGLE_API_KEY),
      sinon dans la base privée du site (clé « karbal:secret:gemini », posée depuis la page sécurisée /configurer).
    - Prompt système construit à partir du catalogue serveur (api/_lib/products.js) : aucun prix ni produit inventé.
-   - Repli automatique sur un autre modèle gratuit si le premier n'est pas disponible ou a atteint son quota. */
+   - Repli automatique sur un autre modèle gratuit si le premier n'est pas disponible, saturé (503/429) ou a atteint son quota. */
 
 const { PRODUCTS, CATEGORY_NAMES } = require("./products.js");
 const { SUMMARIES } = require("./summaries.js");
@@ -83,51 +83,78 @@ function validKeyShape(raw) {
 
 /* ---------- appel Gemini ---------- */
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function busyStatus(status) {
+  return status === 429 || status === 500 || status === 502 || status === 503 || status === 504 || status === 529;
+}
+
 async function callGemini(key, body, opts) {
   const models = (opts && opts.models) || modelList();
+  const startedAt = Date.now();
+  // le palier gratuit sature souvent : on garde un budget total sous la limite de durée de la fonction
+  const budgetMs = (opts && opts.budgetMs) || 7500;
   let last = { ok: false, reason: "unknown" };
 
-  for (const model of models) {
-    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
-    let resp;
-    try {
-      resp = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": key
-        },
-        body: JSON.stringify(body)
-      });
-    } catch (e) {
-      return { ok: false, reason: "network", error: String((e && e.message) || e) };
+  // deux tours : si tous les modèles sont saturés (503/429) ou muets, on patiente un peu et on retente une fois
+  for (let round = 0; round < 2; round++) {
+    if (round > 0) {
+      if (!busyStatus(last.status || 0) && last.reason !== "network" && last.reason !== "empty") break;
+      if (Date.now() - startedAt > budgetMs - 1200) break;
+      await sleep(450);
     }
 
-    let data = null;
-    try { data = await resp.json(); } catch (e) { data = null; }
+    for (const model of models) {
+      if (Date.now() - startedAt > budgetMs) break;
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
+      let resp;
+      try {
+        const init = {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": key
+          },
+          body: JSON.stringify(body)
+        };
+        if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) init.signal = AbortSignal.timeout(6000);
+        resp = await fetch(url, init);
+      } catch (e) {
+        last = { ok: false, reason: "network", model, error: String((e && e.message) || e) };
+        // coupure réseau : on tente le modèle suivant sans abandonner tout de suite
+        continue;
+      }
 
-    if (resp.ok) {
-      const cand = data && data.candidates && data.candidates[0];
-      const parts = (cand && cand.content && cand.content.parts) || [];
-      const text = parts.map((p) => (p && typeof p.text === "string" ? p.text : "")).join("").trim();
-      if (text) return { ok: true, text, model };
-      const block = data && data.promptFeedback && data.promptFeedback.blockReason;
-      last = { ok: false, reason: "empty", status: resp.status, model, error: block ? String(block) : "réponse vide" };
-      // contenu bloqué : inutile d'essayer un autre modèle
+      let data = null;
+      try { data = await resp.json(); } catch (e) { data = null; }
+
+      if (resp.ok) {
+        const cand = data && data.candidates && data.candidates[0];
+        const parts = (cand && cand.content && cand.content.parts) || [];
+        const text = parts.map((p) => (p && typeof p.text === "string" ? p.text : "")).join("").trim();
+        if (text) return { ok: true, text, model };
+        const block = data && data.promptFeedback && data.promptFeedback.blockReason;
+        last = { ok: false, reason: block ? "blocked" : "empty", status: resp.status, model, error: block ? String(block) : (cand && cand.finishReason) || "réponse vide" };
+        // contenu bloqué : inutile d'essayer un autre modèle
+        if (block) break;
+        continue;
+      }
+
+      const status = resp.status;
+      const msg = String((data && data.error && data.error.message) || "").slice(0, 300);
+      const reason = status === 429 ? "quota" : (status === 400 || status === 401 || status === 403) ? "key" : (status === 404 ? "model" : busyStatus(status) ? "busy" : "http");
+      last = { ok: false, reason, status, model, error: msg };
+
+      // modèle inconnu ou retiré, quota de ce modèle atteint, serveur surchargé : on tente le modèle suivant
+      if (status === 404) continue;
+      if (status === 429) continue;
+      if (busyStatus(status)) continue;
+      if (status === 400 && /model/i.test(msg) && !/api key/i.test(msg)) continue;
+      // clé refusée ou requête invalide : inutile d'insister
       break;
     }
-
-    const status = resp.status;
-    const msg = String((data && data.error && data.error.message) || "").slice(0, 300);
-    const reason = status === 429 ? "quota" : (status === 400 || status === 401 || status === 403) ? "key" : (status === 404 ? "model" : "http");
-    last = { ok: false, reason, status, model, error: msg };
-
-    // modèle inconnu ou retiré, ou quota de ce modèle atteint : on tente le modèle suivant
-    if (status === 404) continue;
-    if (status === 429) continue;
-    if (status === 400 && /model/i.test(msg) && !/api key/i.test(msg)) continue;
-    // clé refusée ou requête invalide : inutile d'insister
-    break;
   }
   return last;
 }
