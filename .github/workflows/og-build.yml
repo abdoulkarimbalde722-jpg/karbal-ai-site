@@ -23,7 +23,7 @@ jobs:
         run: |
           git config user.name "abdoulkarimbalde722-jpg"
           git config user.email "abdoulkarimbalde722@gmail.com"
-          git rm -r --ignore-unmatch og-parts >/dev/null 2>&1 || true
-          git add -A og-karbal.jpg og-parts .github/og-trigger.txt
+          rm -rf og-parts
+          git add -A
           git commit -m "og-karbal.jpg : image d'aperçu 1200x630 (photo du fondateur)" || echo "rien a committer"
           git push
