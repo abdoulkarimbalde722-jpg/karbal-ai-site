@@ -722,9 +722,34 @@
     $$("[data-year]").forEach(function (el) { el.textContent = "2026"; });
   }
 
+  // ---------- lien Admin discret : visible seulement sur l'appareil du propriétaire ----------
+
+  var ADMIN_KEY = "karbal_admin_link";
+
+  function initAdminLink() {
+    try {
+      if (param("admin") === "1" || location.hash === "#admin") {
+        localStorage.setItem(ADMIN_KEY, "1");
+      } else if (param("admin") === "0") {
+        localStorage.removeItem(ADMIN_KEY);
+      }
+      if (localStorage.getItem(ADMIN_KEY) !== "1") return;
+      if (document.body.getAttribute("data-page") === "admin") return;
+      var legal = $(".site-footer .legal");
+      if (!legal || legal.querySelector(".admin-link")) return;
+      var link = document.createElement("a");
+      link.href = "/admin";
+      link.textContent = "Admin";
+      link.className = "admin-link";
+      link.setAttribute("rel", "nofollow");
+      legal.appendChild(link);
+    } catch (err) {}
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initHeader();
     initFooterYear();
+    initAdminLink();
     initChat();
     initLightbox();
     var page = document.body.getAttribute("data-page");
