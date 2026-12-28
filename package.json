@@ -4,6 +4,6 @@
   "private": true,
   "description": "Boutique KARBAL AI — eBooks et outils pratiques (site statique + fonctions serverless Vercel)",
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   }
 }
