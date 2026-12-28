@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="assets/styles.css">
+<style>.admin-link{color:inherit;text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font-size:11px;opacity:.55}</style>
 </head>
 <body data-page="admin">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -21,13 +22,17 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="KARBAL AI, accueil">
-      <img src="https://karbal-ai-8l.app.pally.site/_pally/images/c5ac84d52c3181601984cee4b6566913.jpg" alt="" width="36" height="36">
+      <img src="/img/c5ac84d52c3181601984cee4b6566913.jpg" alt="" width="36" height="36">
       <span class="brand-name">KARBAL <b>AI</b></span>
     </a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
-      <a href="boutique.html">Boutique</a>
-      <a href="mon-ebook.html">Mon eBook</a>
+      <a href="boutique.html" data-nav="boutique">Boutique</a>
+      <a href="comment-ca-marche.html" data-nav="comment">Comment ça marche</a>
+      <a href="fondateur.html" data-nav="fondateur">Le fondateur</a>
+      <a href="mon-ebook.html" data-nav="ebook">Mon eBook</a>
+      <a class="btn btn--sm" href="boutique.html">Voir la boutique</a>
     </nav>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -82,12 +87,39 @@
 
 <footer class="site-footer">
   <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><img src="/img/c5ac84d52c3181601984cee4b6566913.jpg" alt="" width="36" height="36"><span class="brand-name">KARBAL <b>AI</b></span></a>
+        <p>eBooks et outils pratiques pour apprendre, créer, vendre et réussir — pensés pour la Guinée. Créé par KARBAL AI.</p>
+      </div>
+      <div>
+        <h4>Boutique</h4>
+        <ul>
+          <li><a href="boutique.html">Tous les produits</a></li>
+          <li><a href="boutique.html?cat=outils">Outils pratiques</a></li>
+          <li><a href="mon-ebook.html">Mon eBook</a></li>
+          <li><a href="comment-ca-marche.html">Comment ça marche</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Aide</h4>
+        <ul>
+          <li><a href="https://wa.me/224626957054" target="_blank" rel="noopener">WhatsApp : +224 626 95 70 54</a></li>
+          <li>Orange Money, Wave, YMO : 626 95 70 54</li>
+          <li><a href="fondateur.html">Le fondateur</a></li>
+          <li><a href="confiance.html">Confiance &amp; garanties</a></li>
+        </ul>
+      </div>
+    </div>
     <div class="legal">
       <span>© <span data-year>2026</span> KARBAL AI — Abdoul Karim Baldé, Conakry</span>
       <span>Orange Money 626 95 70 54</span>
+      <a class="site-link" href="https://karbal-ai.vercel.app/" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(227,184,90,0.35)">karbal-ai.vercel.app</a>
     </div>
   </div>
 </footer>
+
+
 
 <script src="assets/catalog.js"></script>
 <script src="assets/app.js"></script>
