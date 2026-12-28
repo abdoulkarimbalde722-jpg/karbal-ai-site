@@ -2,7 +2,7 @@
    - Clé lue dans la variable d'environnement GEMINI_API_KEY (ou GOOGLE_API_KEY),
      sinon dans la base privée du site (clé « karbal:secret:gemini », posée depuis la page sécurisée /configurer).
    - Prompt système construit à partir du catalogue serveur (api/_lib/products.js) : aucun prix ni produit inventé.
-   - Repli automatique sur un autre modèle gratuit si le premier n'est pas disponible, saturé (503/429) ou a atteint son quota. */
+   - Repli automatique sur un autre modèle gratuit si le premier n'est pas disponible ou a atteint son quota. */
 
 const { PRODUCTS, CATEGORY_NAMES } = require("./products.js");
 const { SUMMARIES } = require("./summaries.js");
@@ -119,7 +119,7 @@ async function callGemini(key, body, opts) {
           },
           body: JSON.stringify(body)
         };
-        if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) init.signal = AbortSignal.timeout(6000);
+        if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) init.signal = AbortSignal.timeout(3500);
         resp = await fetch(url, init);
       } catch (e) {
         last = { ok: false, reason: "network", model, error: String((e && e.message) || e) };
