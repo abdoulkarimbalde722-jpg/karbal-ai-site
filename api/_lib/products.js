@@ -1,6 +1,6 @@
 /* KARBAL AI — catalogue côté serveur (avec les liens de fichiers, jamais envoyés au navigateur sans code valide) */
 
-const MEDIA_BASE = "https://karbal-ai-8l.app.pally.site";
+const MEDIA_BASE = "https://karbal-ai.vercel.app";
 
 // clé produit (utilisée dans les empreintes) -> slug du produit
 const KEY_TO_SLUG = {
@@ -44,7 +44,7 @@ const PRODUCTS = [
     price: 120000,
     category: "entrepreneuriat-business",
     kind: "ebook",
-    file: "https://karbal-ai-8l.app.pally.site/media/26ae3a4092468a8127b6c6810e12a2bf/01-lancer-son-business-en-guinee.pdf"
+    file: "/media/26ae3a4092468a8127b6c6810e12a2bf/01-lancer-son-business-en-guinee.pdf"
   },
   {
     slug: "vendre-sur-whatsapp-le-guide-complet",
@@ -52,7 +52,7 @@ const PRODUCTS = [
     price: 120000,
     category: "marketing-digital",
     kind: "ebook",
-    file: "https://karbal-ai-8l.app.pally.site/media/8257160e6f7f30af95d8a319c63ce5ff/02-vendre-sur-whatsapp.pdf"
+    file: "/media/8257160e6f7f30af95d8a319c63ce5ff/02-vendre-sur-whatsapp.pdf"
   },
   {
     slug: "l-ia-pour-debutants-chatgpt-et-gemini-au-quotidien",
@@ -60,7 +60,7 @@ const PRODUCTS = [
     price: 120000,
     category: "intelligence-artificielle",
     kind: "ebook",
-    file: "https://karbal-ai-8l.app.pally.site/media/a73ea36b6c6e2a1e49e61b6588c8f9e6/03-ia-pour-debutants.pdf"
+    file: "/media/a73ea36b6c6e2a1e49e61b6588c8f9e6/03-ia-pour-debutants.pdf"
   },
   {
     slug: "gagner-de-l-argent-en-ligne-depuis-la-guinee",
@@ -68,7 +68,7 @@ const PRODUCTS = [
     price: 120000,
     category: "gagner-de-largent-en-ligne",
     kind: "ebook",
-    file: "https://karbal-ai-8l.app.pally.site/media/9388e08c88a09797853004600ab7d6d8/04-gagner-de-l-argent-en-ligne.pdf"
+    file: "/media/9388e08c88a09797853004600ab7d6d8/04-gagner-de-l-argent-en-ligne.pdf"
   },
   {
     slug: "tiktok-et-reseaux-sociaux-capter-et-vendre",
@@ -76,7 +76,7 @@ const PRODUCTS = [
     price: 120000,
     category: "tiktok-reseaux-sociaux",
     kind: "ebook",
-    file: "https://karbal-ai-8l.app.pally.site/media/057fc392b139df517d91eb4fa8648cb4/05-tiktok-reseaux-sociaux.pdf"
+    file: "/media/057fc392b139df517d91eb4fa8648cb4/05-tiktok-reseaux-sociaux.pdf"
   },
   {
     slug: "developpement-personnel-discipline-et-confiance",
@@ -84,7 +84,7 @@ const PRODUCTS = [
     price: 120000,
     category: "developpement-personnel",
     kind: "ebook",
-    file: "https://karbal-ai-8l.app.pally.site/media/0e1b090d7b31dbb0d26a1e6a05c7e52d/06-developpement-personnel.pdf"
+    file: "/media/0e1b090d7b31dbb0d26a1e6a05c7e52d/06-developpement-personnel.pdf"
   },
   {
     slug: "formations-professionnelles-les-competences-qui-payent",
@@ -92,7 +92,7 @@ const PRODUCTS = [
     price: 120000,
     category: "formations-professionnelles",
     kind: "ebook",
-    file: "https://karbal-ai-8l.app.pally.site/media/030811efe57de7f5ad625917881ba94f/07-formations-professionnelles.pdf"
+    file: "/media/030811efe57de7f5ad625917881ba94f/07-formations-professionnelles.pdf"
   },
   {
     slug: "utiliser-l-ia-au-quotidien-prompts-prets-a-l-emploi",
@@ -100,7 +100,7 @@ const PRODUCTS = [
     price: 120000,
     category: "intelligence-artificielle",
     kind: "ebook",
-    file: "https://karbal-ai-8l.app.pally.site/media/a16cbbd5ee0f186c18455f7ab6af3ffb/09-utiliser-l-ia-au-quotidien-prompts-prets-a-l-.pdf"
+    file: "/media/a16cbbd5ee0f186c18455f7ab6af3ffb/09-utiliser-l-ia-au-quotidien-prompts-prets-a-l-.pdf"
   },
   {
     slug: "outils-pratiques-karbal-ai",
