@@ -89,11 +89,14 @@
         '<img src="' + esc(iconSrc) + '" alt="" width="40" height="40">' +
         '<span class="chat__badge">Une question ?</span>' +
       '</button>' +
-      '<section class="chat__panel" id="chatPanel" aria-label="Assistant KARBAL AI" hidden>' +
+      '<section class="chat__panel" id="chatPanel" role="dialog" aria-modal="true" aria-label="Assistant KARBAL AI" hidden>' +
         '<header class="chat__head">' +
-          '<img src="' + esc(iconSrc) + '" alt="" width="30" height="30">' +
+          '<img src="' + esc(iconSrc) + '" alt="" width="32" height="32">' +
           '<b>Assistant KARBAL AI</b>' +
-          '<button class="chat__close" id="chatClose" type="button" aria-label="Fermer l\'assistant">×</button>' +
+          '<button class="chat__close" id="chatClose" type="button" aria-label="Fermer l\'assistant et revenir au site">' +
+            '<span class="chat__close-icon" aria-hidden="true">×</span>' +
+            '<span class="chat__close-text">Fermer</span>' +
+          '</button>' +
         '</header>' +
         '<div class="chat__log" id="chatLog" role="log" aria-live="polite" aria-relevant="additions text">' +
           '<div class="chat__row chat__row--bot"><p class="chat__msg chat__msg--bot">Bonjour 👋 L\'assistant KARBAL AI n\'est pas encore disponible. En attendant, écris-nous sur WhatsApp : on te répond et on te guide vers le bon guide ou outil.</p></div>' +
@@ -273,10 +276,13 @@
           var b = res.body || {};
           if (b.reply) {
             addRow("bot", b.reply);
-            state.history.push({ role: "user", content: text });
-            state.history.push({ role: "assistant", content: b.reply });
-            state.history = state.history.slice(-10);
-            saveHistory();
+            // un message d'attente ou d'erreur n'entre pas dans la conversation gardée
+            if (b.ok !== false) {
+              state.history.push({ role: "user", content: text });
+              state.history.push({ role: "assistant", content: b.reply });
+              state.history = state.history.slice(-10);
+              saveHistory();
+            }
             if (b.active === false) showOff();
           } else {
             addRow("bot", b.error || "Je n'arrive pas à répondre pour l'instant. Écris-nous sur WhatsApp au 626 95 70 54.");
@@ -296,6 +302,9 @@
     function setOpen(open) {
       panel.hidden = !open;
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      root.classList.toggle("chat--open", open);
+      document.documentElement.classList.toggle("chat-open", open);
+      if (document.body) document.body.classList.toggle("chat-open", open);
       if (open) {
         if (!state.checked || state.active === false) checkStatus();
         if (state.active === true && input) {
@@ -304,12 +313,14 @@
           var first = panel.querySelector("a, button");
           if (first) first.focus();
         }
+      } else {
+        toggle.focus();
       }
     }
 
     toggle.addEventListener("click", function () { setOpen(panel.hidden); });
-    if (close) close.addEventListener("click", function () { setOpen(false); toggle.focus(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { setOpen(false); toggle.focus(); } });
+    if (close) close.addEventListener("click", function () { setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) setOpen(false); });
     document.addEventListener("click", function (e) {
       if (panel.hidden) return;
       if (!e.target.closest("#chatPanel") && !e.target.closest("#chatToggle")) setOpen(false);
