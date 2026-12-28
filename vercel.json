@@ -1,1 +1,87 @@
-{"cleanUrls": false, "trailingSlash": false, "rewrites": [{"source": "/boutique", "destination": "/boutique.html"}, {"source": "/produit", "destination": "/produit.html"}, {"source": "/paiement", "destination": "/paiement.html"}, {"source": "/mon-ebook", "destination": "/mon-ebook.html"}, {"source": "/fondateur", "destination": "/fondateur.html"}, {"source": "/comment-ca-marche", "destination": "/comment-ca-marche.html"}, {"source": "/admin", "destination": "/admin.html"}, {"source": "/confiance", "destination": "/confiance.html"}], "headers": [{"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}, {"key": "X-Frame-Options", "value": "SAMEORIGIN"}, {"key": "Permissions-Policy", "value": "geolocation=(), microphone=(), camera=()"}]}, {"source": "/api/(.*)", "headers": [{"key": "Cache-Control", "value": "no-store"}]}, {"source": "/admin.html", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}]}
+{
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/media/:path*",
+      "destination": "https://karbal-ai-8l.app.pally.site/media/:path*"
+    },
+    {
+      "source": "/img/:path*",
+      "destination": "https://karbal-ai-8l.app.pally.site/_pally/images/:path*"
+    },
+    {
+      "source": "/boutique",
+      "destination": "/boutique.html"
+    },
+    {
+      "source": "/produit",
+      "destination": "/produit.html"
+    },
+    {
+      "source": "/paiement",
+      "destination": "/paiement.html"
+    },
+    {
+      "source": "/mon-ebook",
+      "destination": "/mon-ebook.html"
+    },
+    {
+      "source": "/fondateur",
+      "destination": "/fondateur.html"
+    },
+    {
+      "source": "/comment-ca-marche",
+      "destination": "/comment-ca-marche.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/confiance",
+      "destination": "/confiance.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=()"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}
