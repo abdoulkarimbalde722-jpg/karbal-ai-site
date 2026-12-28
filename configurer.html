@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activer l'assistant — KARBAL AI</title>
+<meta name="description" content="Page privée KARBAL AI : activer l'assistant du site.">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .cfg-wrap { max-width: 640px; margin: 0 auto; padding: 46px 0 70px; }
+  .cfg-card { border: 1px solid var(--line-gold); border-radius: var(--radius); background: var(--surface); padding: 26px 22px; box-shadow: var(--shadow-card); }
+  .cfg-status { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: rgba(10, 10, 11, 0.6); font-size: 14.5px; margin-bottom: 22px; }
+  .cfg-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted-2); flex: 0 0 auto; }
+  .cfg-dot.on { background: #3fce8a; box-shadow: 0 0 0 4px rgba(63, 206, 138, 0.16); }
+  .cfg-dot.off { background: var(--gold-3); box-shadow: 0 0 0 4px rgba(227, 184, 90, 0.14); }
+  .cfg-steps { margin: 0 0 22px; padding-left: 20px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+  .cfg-steps li { margin-bottom: 8px; }
+  .cfg-steps a { color: var(--gold-2); }
+  .cfg-field { display: grid; gap: 8px; margin-bottom: 14px; }
+  .cfg-field label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .cfg-key-row { display: flex; gap: 8px; }
+  .cfg-input { flex: 1 1 auto; min-width: 0; height: 48px; border-radius: var(--radius-sm); border: 1px solid var(--line-2); background: var(--bg); color: var(--text); padding: 0 14px; font-size: 16px; font-family: var(--mono); }
+  .cfg-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(227, 184, 90, 0.18); }
+  .cfg-toggle { flex: 0 0 auto; height: 48px; padding: 0 14px; border-radius: var(--radius-sm); border: 1px solid var(--line-2); background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; }
+  .cfg-toggle:hover { border-color: var(--gold); color: var(--gold); }
+  .cfg-msg { margin: 14px 0 0; font-size: 14px; line-height: 1.55; min-height: 1.4em; }
+  .cfg-msg.ok { color: #6fe0a6; }
+  .cfg-msg.err { color: #ff8b7a; }
+  .cfg-note { margin-top: 20px; color: var(--muted-2); font-size: 13px; line-height: 1.6; }
+  .cfg-back { display: inline-block; margin-top: 26px; color: var(--gold-2); font-size: 14px; text-decoration: none; border-bottom: 1px solid var(--line-gold); }
+  @media (max-width: 520px) { .cfg-wrap { padding: 30px 0 50px; } .cfg-card { padding: 22px 16px; } }
+</style>
+</head>
+<body data-page="config">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="KARBAL AI, accueil">
+      <img src="/img/c5ac84d52c3181601984cee4b6566913.jpg" alt="" width="36" height="36">
+      <span class="brand-name">KARBAL <b>AI</b></span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="cfg-wrap">
+      <p class="eyebrow">Page sécurisée</p>
+      <h1 class="h2" style="margin-bottom:18px">Activer l'assistant KARBAL AI</h1>
+
+      <div class="cfg-card">
+        <div class="cfg-status" role="status" aria-live="polite">
+          <span class="cfg-dot" id="cfgDot" aria-hidden="true"></span>
+          <span id="cfgStatus">Vérification…</span>
+        </div>
+
+        <ol class="cfg-steps">
+          <li>Ouvre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> avec ton compte Google.</li>
+          <li>Appuie sur <b>Create API key</b> (« Créer une clé API »), puis copie la clé (elle commence souvent par AIza…).</li>
+          <li>Colle la clé ci-dessous et appuie sur <b>Enregistrer la clé</b>. L'assistant se met en route tout de suite, sans redéploiement.</li>
+        </ol>
+
+        <form id="cfgForm" autocomplete="off">
+          <div class="cfg-field">
+            <label for="cfgKey">Clé API Gemini</label>
+            <div class="cfg-key-row">
+              <input class="cfg-input" id="cfgKey" name="key" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza…" required>
+              <button class="cfg-toggle" id="cfgShow" type="button" aria-pressed="false">Afficher</button>
+            </div>
+          </div>
+          <button class="btn" id="cfgBtn" type="submit">Enregistrer la clé</button>
+          <p class="cfg-msg" id="cfgMsg" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="cfg-note">La clé est gardée dans la base privée du site et n'apparaît ni dans le code ni dans les réponses de l'assistant. Cette page n'est pas indexée et ne s'ouvre qu'avec ton lien personnel.</p>
+      </div>
+
+      <a class="cfg-back" href="index.html">← Retour au site</a>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("cfgForm");
+  var input = document.getElementById("cfgKey");
+  var btn = document.getElementById("cfgBtn");
+  var msg = document.getElementById("cfgMsg");
+  var statusEl = document.getElementById("cfgStatus");
+  var dot = document.getElementById("cfgDot");
+  var show = document.getElementById("cfgShow");
+
+  var token = "";
+  var hit = /(?:^|[#&])k=([A-Za-z0-9_\-]+)/.exec(location.hash || "");
+  if (hit) token = hit[1];
+
+  function say(text, cls) {
+    msg.textContent = text || "";
+    msg.className = "cfg-msg" + (cls ? " " + cls : "");
+  }
+
+  function setStatus(configured, source) {
+    dot.className = "cfg-dot " + (configured ? "on" : "off");
+    if (configured) {
+      statusEl.textContent = source === "env"
+        ? "Assistant activé ✓ (clé réglée dans l'hébergement du site)"
+        : "Assistant activé ✓ (clé enregistrée sur ce site)";
+    } else {
+      statusEl.textContent = "Assistant pas encore activé : colle la clé Gemini ci-dessous.";
+    }
+  }
+
+  if (!token) {
+    statusEl.textContent = "Lien incomplet : ouvre le lien complet qui t'a été envoyé.";
+    form.hidden = true;
+    return;
+  }
+
+  function api(method, body) {
+    var opts = { method: method, headers: { "x-setup-token": token }, cache: "no-store" };
+    if (body) {
+      opts.headers["Content-Type"] = "application/json";
+      opts.body = JSON.stringify(body);
+    }
+    return fetch("/api/config", opts).then(function (r) {
+      return r.json().catch(function () { return { ok: false, error: "Réponse illisible." }; })
+        .then(function (j) { return { status: r.status, body: j }; });
+    });
+  }
+
+  function refreshStatus() {
+    api("GET").then(function (res) {
+      var b = res.body || {};
+      if (res.status === 200 && b.ok) {
+        setStatus(!!b.configured, b.source);
+      } else {
+        dot.className = "cfg-dot off";
+        statusEl.textContent = b.error || "Impossible de lire l'état pour l'instant.";
+        if (res.status === 401) form.hidden = true;
+      }
+    }).catch(function () {
+      dot.className = "cfg-dot off";
+      statusEl.textContent = "Connexion impossible pour le moment. Vérifie ta connexion et recharge la page.";
+    });
+  }
+
+  show.addEventListener("click", function () {
+    var visible = input.type === "text";
+    input.type = visible ? "password" : "text";
+    show.textContent = visible ? "Afficher" : "Masquer";
+    show.setAttribute("aria-pressed", visible ? "false" : "true");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var key = String(input.value || "").trim();
+    if (key.length < 20) {
+      say("La clé semble incomplète. Copie la clé entière depuis aistudio.google.com/apikey.", "err");
+      input.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "Vérification…";
+    say("");
+    api("POST", { key: key }).then(function (res) {
+      var b = res.body || {};
+      btn.disabled = false;
+      btn.textContent = "Enregistrer la clé";
+      if (res.status === 200 && b.ok) {
+        input.value = "";
+        say("Clé enregistrée ✓ L'assistant est actif sur le site." + (b.note ? " " + b.note : ""), "ok");
+        setStatus(true, b.source);
+      } else {
+        say(b.error || "L'enregistrement a échoué. Réessaie dans un instant.", "err");
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = "Enregistrer la clé";
+      say("Connexion impossible pour l'instant. Vérifie ta connexion et réessaie.", "err");
+    });
+  });
+
+  refreshStatus();
+})();
+</script>
+</body>
+</html>

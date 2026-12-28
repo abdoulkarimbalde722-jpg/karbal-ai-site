@@ -188,3 +188,15 @@ Contenu : 10 chapitres, 26 pages, ressources gratuites et modèles.`
     }
   ]
 };
+
+/* assistant KARBAL AI : charge assets/chat.js sur les pages qui ont la bulle « Une question ? » (assets/chat.css compris) */
+(function () {
+  try {
+    if (!document.getElementById("chat")) return;
+    if (document.getElementById("karbal-chat-js")) return;
+    var sc = document.createElement("script");
+    sc.id = "karbal-chat-js";
+    sc.src = "assets/chat.js";
+    document.head.appendChild(sc);
+  } catch (e) {}
+})();
