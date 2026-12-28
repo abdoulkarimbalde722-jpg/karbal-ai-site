@@ -1,8 +1,29 @@
-name: og-build
-description: placeholder
-on: workflow_dispatch
+name: og-image
+on:
+  push:
+    paths:
+      - '.github/og-trigger.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
 jobs:
-  noop:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - run: echo ok
+      - uses: actions/checkout@v4
+      - name: Download og image
+        run: |
+          curl -fsSL -o og-karbal.jpg "[[file-download-link-BZ4M]]"
+          ls -l og-karbal.jpg
+          test "$(stat -c%s og-karbal.jpg)" = "25854"
+          test "$(sha1sum og-karbal.jpg | cut -d' ' -f1)" = "7abed61e597d2c666839e333e83ba3c34c191b24"
+      - name: Commit
+        run: |
+          git config user.name "abdoulkarimbalde722-jpg"
+          git config user.email "abdoulkarimbalde722@gmail.com"
+          git rm -r --ignore-unmatch og-parts >/dev/null 2>&1 || true
+          git add -A og-karbal.jpg og-parts .github/og-trigger.txt
+          git commit -m "og-karbal.jpg : image d'aperçu 1200x630 (photo du fondateur)" || echo "rien à committer"
+          git push
