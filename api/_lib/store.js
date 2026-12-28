@@ -138,7 +138,12 @@ async function blobCmd(args) {
   }
 
   if (name === "DEL") {
-    const paths = args.slice(1).map((k) => pathOf(String(k)));
+    const paths = [];
+    for (const k of args.slice(1)) {
+      paths.push(pathOf(String(k)));
+      // si la clé est une liste, on supprime aussi tous ses éléments
+      for (const b of await listItems(String(k))) paths.push(b.pathname);
+    }
     if (paths.length) await blobSdk().del(paths);
     return paths.length;
   }

@@ -31,15 +31,27 @@ module.exports = async function handler(req, res) {
         const read = await store.cmd(["GET", base]);
         const first = await store.cmd(["SET", base + ":once", "1", "NX"]);
         const second = await store.cmd(["SET", base + ":once", "2", "NX"]);
+        // liste (commandes / codes) : LPUSH, LRANGE, LTRIM puis suppression
+        const listKey = base + ":list";
+        await store.cmd(["LPUSH", listKey, "a"]);
+        await store.cmd(["LPUSH", listKey, "b"]);
+        const list1 = await store.cmd(["LRANGE", listKey, "0", "49"]);
+        await store.cmd(["LTRIM", listKey, "0", "0"]);
+        const list2 = await store.cmd(["LRANGE", listKey, "0", "49"]);
         await store.cmd(["DEL", base]);
         await store.cmd(["DEL", base + ":once"]);
+        await store.cmd(["DEL", listKey]);
         const cleaned = await store.cmd(["GET", base]);
+        const list3 = await store.cmd(["LRANGE", listKey, "0", "49"]);
         out.selftest = {
-          ok: written === "OK" && read === value && first === "OK" && second === null && cleaned === null,
+          ok: written === "OK" && read === value && first === "OK" && second === null && cleaned === null &&
+              Array.isArray(list1) && list1.join(",") === "b,a" && Array.isArray(list2) && list2.join(",") === "b" &&
+              Array.isArray(list3) && list3.length === 0,
           write: written === "OK",
           read: read === value,
           unique: first === "OK" && second === null,
-          cleanup: cleaned === null
+          list: list1 && list1.join(",") === "b,a" && list2 && list2.join(",") === "b",
+          cleanup: cleaned === null && list3.length === 0
         };
       } catch (e) {
         out.selftest = { ok: false, error: String((e && e.message) || e) };
