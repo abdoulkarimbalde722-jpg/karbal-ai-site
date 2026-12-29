@@ -205,9 +205,11 @@ Contenu : 10 chapitres, 26 pages, ressources gratuites et modèles.`
 (function () {
   try {
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener("load", function () {
+      var regSW = function () {
         navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});
-      });
+      };
+      if (document.readyState !== "loading") regSW();
+      else document.addEventListener("DOMContentLoaded", regSW);
     }
   } catch (e) {}
 
