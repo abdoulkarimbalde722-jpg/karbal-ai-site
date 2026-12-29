@@ -200,3 +200,72 @@ Contenu : 10 chapitres, 26 pages, ressources gratuites et modèles.`
     document.head.appendChild(sc);
   } catch (e) {}
 })();
+
+/* PWA KARBAL AI : service worker + bouton « Installer l'appli » (affiché quand le navigateur le propose) */
+(function () {
+  try {
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});
+      });
+    }
+  } catch (e) {}
+
+  try {
+    var standalone =
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true;
+    if (standalone) return;
+
+    var deferred = null;
+    var btn = null;
+
+    function hideBtn() {
+      if (btn) btn.hidden = true;
+    }
+
+    function makeBtn() {
+      if (btn) return btn;
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pwa-install";
+      btn.setAttribute("aria-label", "Installer l'application KARBAL AI");
+      btn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>' +
+        '<span>Installer l\'appli</span>';
+      btn.hidden = true;
+      btn.addEventListener("click", function () {
+        if (!deferred) return;
+        var ev = deferred;
+        deferred = null;
+        hideBtn();
+        try {
+          ev.prompt();
+          if (ev.userChoice && ev.userChoice.then) {
+            ev.userChoice.then(function () {}, function () {});
+          }
+        } catch (e) {}
+      });
+      var attach = function () {
+        if (!document.body) return;
+        document.body.appendChild(btn);
+        if (deferred) btn.hidden = false;
+      };
+      if (document.body) attach();
+      else document.addEventListener("DOMContentLoaded", attach);
+      return btn;
+    }
+
+    window.addEventListener("beforeinstallprompt", function (ev) {
+      ev.preventDefault();
+      deferred = ev;
+      var b = makeBtn();
+      if (b && document.body && document.body.contains(b)) b.hidden = false;
+    });
+
+    window.addEventListener("appinstalled", function () {
+      deferred = null;
+      hideBtn();
+    });
+  } catch (e) {}
+})();
